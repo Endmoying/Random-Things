@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "required": false,
+  "values": [
+    {
+      "id": "randomthings:charm_gluttony"
+    }
+  ]
+}

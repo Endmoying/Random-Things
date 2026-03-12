@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " s ",
+    "wgw",
+    " w "
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:string"
+    },
+    "w": {
+      "item": "minecraft:wheat"
+    },
+    "g": {
+      "item": "minecraft:golden_apple"
+    }
+  },
+  "result": {
+    "id": "randomthings:charm_gluttony",
+    "count": 1
+  }
+}

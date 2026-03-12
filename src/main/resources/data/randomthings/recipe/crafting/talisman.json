@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "lnl",
+    "ngn",
+    "lnl"
+  ],
+  "key": {
+    "l": {
+      "item": "randomthings:lapis_nugget"
+    },
+    "n": {
+      "item": "minecraft:gold_nugget"
+    },
+    "g": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "randomthings:talisman",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "dad",
+    " d ",
+    " i "
+  ],
+  "key": {
+    "d": {
+      "item": "minecraft:diamond"
+    },
+    "a": {
+      "item": "minecraft:anvil"
+    },
+    "i": {
+      "item": "minecraft:iron_sword"
+    }
+  },
+  "result": {
+    "id": "randomthings:the_all_stick",
+    "count": 1
+  }
+}

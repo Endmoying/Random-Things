@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "net.moying.randomthings.mixin",
+  "mixins": [
+    "FTBUltimineMixin",
+    "ServerPlayerGameModMixin"
+  ],
+  "client": [
+    "MEStorageScreenMixin"
+  ],
+  "server": [
+  ],
+  "compatibilityLevel": "JAVA_21",
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

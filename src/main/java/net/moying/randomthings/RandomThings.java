@@ -5,19 +5,19 @@ import static net.moying.randomthings.Constants.MODID;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.server.ServerStartingEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.moying.randomthings.handler.RTEventHandler;
 import net.moying.randomthings.init.ModComponents;
 import net.moying.randomthings.init.ModItem;
 import net.moying.randomthings.init.ModMenu;
 import net.moying.randomthings.init.ModTab;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -25,36 +25,23 @@ import org.slf4j.Logger;
 public class RandomThings {
     // Directly reference a slf4j logger
     private static final Logger LOGGER = LogUtils.getLogger();
-    // Create a Deferred Register to hold Blocks which will all be registered under
-    // the "randomthings" namespace
 
-    // Creates a creative tab with the id "randomthings:example_tab" for the example
-    // item, that is placed after the combat tab
+    @SuppressWarnings("removal")
+    public RandomThings() {
+    }
 
-    // The constructor for the mod class is the first code that is run when your mod
-    // is loaded.
-    // FML will recognize some parameter types like IEventBus or ModContainer and
-    // pass them in automatically.
     public RandomThings(IEventBus modEventBus, ModContainer modContainer) {
-        // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
-        // Register ourselves for server and other game events we are interested in.
-        // Note that this is necessary if and only if we want *this* class
-        // (RandomThings) to respond directly to events.
-        // Do not add this line if there are no @SubscribeEvent-annotated functions in
-        // this class, like onServerStarting() below.
-        NeoForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(this);
         ModItem.REGISTER.register(modEventBus);
         ModTab.REGISTER.register(modEventBus);
         ModMenu.REGISTER.register(modEventBus);
         ModComponents.COMPONENTS.register(modEventBus);
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config
-        // file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         RTEventHandler eventHandler = new RTEventHandler();
-        NeoForge.EVENT_BUS.register(eventHandler);
+        MinecraftForge.EVENT_BUS.register(eventHandler);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {

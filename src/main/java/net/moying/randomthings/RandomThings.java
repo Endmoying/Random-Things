@@ -11,10 +11,9 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModContainer;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.moying.randomthings.handler.RTEventHandler;
-import net.moying.randomthings.init.ModComponents;
 import net.moying.randomthings.init.ModItem;
 import net.moying.randomthings.init.ModMenu;
 import net.moying.randomthings.init.ModTab;
@@ -28,6 +27,14 @@ public class RandomThings {
 
     @SuppressWarnings("removal")
     public RandomThings() {
+        var modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+        MinecraftForge.EVENT_BUS.register(this);
+        ModItem.REGISTER.register(modEventBus);
+        ModTab.REGISTER.register(modEventBus);
+        ModMenu.REGISTER.register(modEventBus);
+        RTEventHandler eventHandler = new RTEventHandler();
+        MinecraftForge.EVENT_BUS.register(eventHandler);
     }
 
     public RandomThings(IEventBus modEventBus, ModContainer modContainer) {
@@ -37,9 +44,8 @@ public class RandomThings {
         ModItem.REGISTER.register(modEventBus);
         ModTab.REGISTER.register(modEventBus);
         ModMenu.REGISTER.register(modEventBus);
-        ModComponents.COMPONENTS.register(modEventBus);
+//        ModComponents.COMPONENTS.register(modEventBus);
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         RTEventHandler eventHandler = new RTEventHandler();
         MinecraftForge.EVENT_BUS.register(eventHandler);
     }

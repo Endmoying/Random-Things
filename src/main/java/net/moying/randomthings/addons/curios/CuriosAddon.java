@@ -7,6 +7,7 @@ import java.util.Optional;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.common.util.LazyOptional;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
@@ -18,7 +19,7 @@ public class CuriosAddon {
 
     public static List<ItemStack> getStacksFromPlayer(Player player, final Item item) {
         final List<ItemStack> stacks = new ArrayList<>();
-        Optional<ICuriosItemHandler> inventory = CuriosApi.getCuriosInventory(player);
+        LazyOptional<ICuriosItemHandler> inventory = CuriosApi.getCuriosInventory(player);
         inventory.map(ICuriosItemHandler::getCurios).map(Map::values).ifPresent(handlers -> {
             for (final ICurioStacksHandler curiosStack : handlers) {
                 final IDynamicStackHandler stackHandler = curiosStack.getStacks();

@@ -1,6 +1,9 @@
 {
   "required": true,
+  "minVersion": "0.8",
   "package": "net.moying.randomthings.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "randomthings.refmap.json",
   "mixins": [
     "FTBUltimineMixin",
     "ServerPlayerGameModMixin"
@@ -8,10 +11,10 @@
   "client": [
     "MEStorageScreenMixin"
   ],
-  "server": [
-  ],
-  "compatibilityLevel": "JAVA_17",
   "injectors": {
     "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
   }
 }

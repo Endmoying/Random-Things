@@ -24,8 +24,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(MEStorageScreen.class)
 public class MEStorageScreenMixin<T extends MEStorageMenu> extends AEBaseScreen<T> {
 
-    @Final
     @Shadow
+    @Final
     protected Repo repo;
 
     @SuppressWarnings("MissingJavadoc")

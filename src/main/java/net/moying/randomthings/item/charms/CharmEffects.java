@@ -20,9 +20,7 @@ public class CharmEffects {
         if (event.getEntity() instanceof Player player) {
             final Item charm = ModItem.gluttonyCharm.get();
             final ItemStack using = event.getItem();
-            if ()
-            if ((using.has(FOOD) || using.getUseAnimation() == UseAnim.DRINK
-                    || using.getUseAnimation() == UseAnim.EAT) && !getStacksFromPlayer(player, charm).isEmpty()) {
+            if ((using.getUseAnimation() == UseAnim.DRINK || using.getUseAnimation() == UseAnim.EAT) && !getStacksFromPlayer(player, charm).isEmpty()) {
                 event.setDuration(1);
             }
         }

@@ -88,6 +88,7 @@ spotless {
 
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
 
     copyIdeResources = true
 
@@ -126,11 +127,11 @@ minecraft {
         }
 
     }
+
 }
 
 mixin {
     add sourceSets.main, "${mod_id}.refmap.json"
-
     config "${mod_id}.mixins.json"
 }
 
@@ -157,6 +158,7 @@ dependencies {
     runtimeOnly(fg.deobf("curse.maven:configured-457570:5180900"))
     runtimeOnly(fg.deobf("curse.maven:jecharacters-250702:7411324"))
 
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 tasks.named('processResources', ProcessResources).configure {

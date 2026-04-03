@@ -9,6 +9,9 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
+import net.minecraftforge.items.ItemHandlerHelper;
 import net.moying.randomthings.handler.ItemCatcher;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(FTBUltimine.class)
 public class FTBUltimineMixin {
 
-    @Inject(method = "blockBroken", at = @At(value = "INVOKE", target = "Ldev/architectury/networking/NetworkManager;sendToPlayer(Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V"))
+    @Inject(method = "blockBroken", at = @At(value = "INVOKE", target = "Ldev/ftb/mods/ftbultimine/net/SendShapePacket;sendTo(Lnet/minecraft/server/level/ServerPlayer;)V"))
     public void blockBroken(Level world, BlockPos pos, BlockState state, ServerPlayer player, IntValue xp,
             CallbackInfoReturnable<EventResult> cir) {
         if (ItemCatcher.isUltimine() && ItemCatcher.isCatching() && ItemCatcher.player != null
@@ -28,10 +31,9 @@ public class FTBUltimineMixin {
                 ItemEntity fakeEntity = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(),
                         stack);
 
-                ItemEntityPickupEvent event = new ItemEntityPickupEvent.Pre(player, fakeEntity);
+                EntityItemPickupEvent event = new EntityItemPickupEvent(player, fakeEntity);
 
-                if (!(NeoForge.EVENT_BUS.post(event) instanceof ICancellableEvent iCancellableEvent)
-                        || !iCancellableEvent.isCanceled()) {
+                if (!MinecraftForge.EVENT_BUS.post(event)) {
                     ItemHandlerHelper.giveItemToPlayer(player, stack);
                 }
             }

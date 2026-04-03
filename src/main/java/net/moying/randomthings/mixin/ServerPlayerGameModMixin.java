@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayerGameMode;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.moying.randomthings.handler.ItemCatcher;
 import org.spongepowered.asm.mixin.Final;
@@ -23,10 +24,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class ServerPlayerGameModMixin {
 
     @Shadow
-    public ServerLevel level;
+    protected ServerLevel level;
     @Shadow
     @Final
-    public ServerPlayer player;
+    protected ServerPlayer player;
 
     @Inject(method = "destroyBlock", at = @At("HEAD"))
     public void preHarvest(BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
@@ -34,7 +35,7 @@ public class ServerPlayerGameModMixin {
         if (tool != ItemStack.EMPTY && tool.getEnchantmentLevel(level.registryAccess()
                 .lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(ResourceKey.create(Registries.ENCHANTMENT,
-                        ResourceLocation.parse("randomthings:magnetic")))) != 0) {
+                        ResourceLocation.parse("randomthings:magnetic"))).get()) != 0) {
             ItemCatcher.startCatching();
             ItemCatcher.player = player;
             ItemCatcher.world = level;
@@ -50,10 +51,9 @@ public class ServerPlayerGameModMixin {
                 ItemEntity fakeEntity = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(),
                         stack);
 
-                ItemEntityPickupEvent event = new ItemEntityPickupEvent.Pre(player, fakeEntity);
+                EntityItemPickupEvent event = new EntityItemPickupEvent(player, fakeEntity);
 
-                if (!(MinecraftForge.EVENT_BUS.post(event) instanceof ICancellableEvent iCancellableEvent)
-                        || !iCancellableEvent.isCanceled()) {
+                if (!MinecraftForge.EVENT_BUS.post(event)) {
                     ItemHandlerHelper.giveItemToPlayer(player, stack);
                 }
             }
